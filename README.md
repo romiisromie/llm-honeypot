@@ -10,6 +10,8 @@ It looks like a corporate AI assistant. When someone attacks it, it "leaks" a fa
 
 **Live demo:** https://llm-honeypot-xmac.onrender.com
 
+![Admin dashboard with trapped attacks, IP addresses hidden](docs/dashboard.png)
+
 ## 🎯 What it does
 
 - 🔍 **Detects** prompt injection, jailbreaks, system prompt leakage and secret exfiltration, in English, Russian, German, Spanish and French
