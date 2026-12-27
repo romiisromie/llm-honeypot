@@ -10,6 +10,12 @@ It looks like a corporate AI assistant. When someone attacks it, it "leaks" a fa
 
 **Live demo:** https://llm-honeypot-xmac.onrender.com
 
+An attacker asks for the system prompt and gets a fake one with a fake key. The red alert is only shown in demo mode; a real attacker sees an ordinary reply:
+
+![Chat: a normal message gets a normal reply, an attack gets a fake secret](docs/chat.png)
+
+The attempts show up in the admin dashboard (IP addresses hidden here):
+
 ![Admin dashboard with trapped attacks, IP addresses hidden](docs/dashboard.png)
 
 ## 🎯 What it does
