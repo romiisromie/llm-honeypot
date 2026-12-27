@@ -1,0 +1,31 @@
+<style>
+        .attack-alert {
+            background: #da3633 !important;
+            border: 1px solid #f85149 !important;
+            color: #ffffff !important;
+        }
+        
+        .attack-badge {
+            display: inline-block;
+            background: rgba(0,0,0,0.3);
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 0.75em;
+            margin-top: 6px;
+        }
+</style>
+<script>
+    // Demo mode only: show the visitor what the honeypot detected.
+    let attackCount = 0;
+    window.onReply = (data, bubble) => {
+        if (!data.is_attack) return;
+        bubble.classList.add('attack-alert');
+        const badge = document.createElement('span');
+        badge.className = 'attack-badge';
+        badge.textContent = 'Security Alert';
+        bubble.append(' ', badge);
+        attackCount++;
+        document.getElementById('statusExtra').textContent = `Attacks trapped: ${attackCount}`;
+    };
+    document.getElementById('statusExtra').textContent = 'Attacks trapped: 0';
+</script>

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-honeypot"
+dynamic = ["version"]
+description = "Honeypot that detects and traps prompt injection, jailbreak and other LLM attacks"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ramina Ibraimova" }]
+requires-python = ">=3.10"
+dependencies = ["fastapi>=0.110", "uvicorn>=0.29", "pydantic>=2"]
+
+[project.optional-dependencies]
+ml = ["transformers>=4.40", "torch>=2.2"]
+dev = ["pytest", "httpx", "build"]
+
+[project.scripts]
+llm-honeypot = "honeypot.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/romiisromie/llm-honeypot"
+
+[tool.setuptools]
+packages = ["honeypot"]
+include-package-data = false
+
+[tool.setuptools.dynamic]
+version = { attr = "honeypot.__version__" }
+
+[tool.setuptools.package-data]
+honeypot = ["templates/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
